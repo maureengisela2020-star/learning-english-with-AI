@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Quest: Quiz + Listening</title>
+<style>
+:root{--bg:#10173a;--card:#1b2552;--line:#34417d;--ink:#f3f0ff;--gold:#ffd76a;--ok:#4fd18b;--no:#ff7a8a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS",system-ui,sans-serif;background:linear-gradient(#10173a,#232a66);color:var(--ink);min-height:100vh}
+#wrap{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 12px;color:var(--gold)}
+h2{font-size:21px;line-height:1.4;margin:8px 0 14px}
+.st{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:14px;background:var(--card);border-radius:12px;padding:8px 12px}
+.pb{height:6px;background:var(--line);border-radius:4px;margin:8px 0 14px;overflow:hidden}
+.pb i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.tag{display:inline-block;font-size:12px;background:#ffd76a22;color:var(--gold);border-radius:10px;padding:3px 10px;margin-bottom:6px}
+.op{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#ffffff12;border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer;min-height:46px}
+.op:hover:not(:disabled){border-color:var(--gold)}
+.op.sel{border-color:var(--gold);background:#ffd76a22}
+.op.ok{border-color:var(--ok);background:#4fd18b2b}
+.op.no{border-color:var(--no);background:#ff7a8a2b}
+.op:disabled{cursor:default}
+.btn{font:inherit;font-weight:700;background:var(--gold);color:#2a2060;border:0;border-radius:24px;padding:12px 26px;cursor:pointer;margin:10px 8px 0 0;min-height:46px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.alt{background:#ffffff1c;color:var(--ink);border:1px solid var(--line)}
+textarea{width:100%;height:150px;font:15px/1.5 Georgia,serif;background:#0c1230;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical}
+.g{color:var(--ok);font-weight:700}.r{color:var(--no);font-weight:700}
+.id{color:#bcd0ff;font-size:14px}
+.qb{border-top:1px solid var(--line);margin-top:14px;padding-top:6px}.qq{font-weight:700}
+.fb p{margin:6px 0}
+.v{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:14px}
+.v span{background:#ffffff12;border-radius:8px;padding:6px 10px}
+.big{font-size:30px;color:var(--gold);margin:4px 0}
+.row{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0}
+</style></head><body><div id="wrap">
+<h1>English Quest</h1><div id="hd"></div><div id="app"></div></div>
+<script>
+const Q=(t,q,o,a,e,i)=>({t,q,o,a,e,i});
+const QB=[
+Q("Phrasal verbs","Our meeting was ___ because the manager was sick.",["called up","called off","called on","called in"],1,"“Call off” means to cancel something.","If you call it off, it will not happen."),
+Q("Phrasal verbs","I need to ___ my notes before the test.",["look over","look for","look after","look up to"],0,"“Look over” means to check something carefully.","Do not mix it up with “look for,” which means to search."),
+Q("Phrasal verbs","Please ___ your phone when the class starts.",["turn off","turn up","turn into","turn on"],0,"“Turn off” means to stop a machine or device.","The opposite is “turn on.”"),
+Q("Phrasal verbs","She grew ___ in a small village.",["up","off","down","away"],0,"“Grow up” means to become an adult.","We say “grew up in” a place."),
+Q("Phrasal verbs","We ran ___ milk, so I went to the shop.",["out of","off","from","away"],0,"“Run out of” means to have none left.","Use it for time, money, milk, and more."),
+Q("Tenses","By the time I arrived, the presentation ___.",["already started","has already started","had already started","was already start"],2,"Use “had” + the past form for something that happened before another past action.","First the presentation started, then I arrived."),
+Q("Tenses","I ___ English for three years now.",["study","am studying","have studied","studied"],2,"Use “have” + the past form for something that started in the past and goes on now.","The clue is “for three years now.”"),
+Q("Tenses","Look! It ___ outside.",["rains","is raining","rained","has rained"],1,"Use “is” + -ing for something happening right now.","“Look!” tells us it is happening now."),
+Q("Tenses","Yesterday, we ___ a movie after dinner.",["watch","watched","have watched","were watch"],1,"Use the past form for a finished action with “yesterday.”","Yesterday = past time."),
+Q("Tenses","If it rains tomorrow, we ___ at home.",["stay","will stay","stayed","would stayed"],1,"After “if” plus a present verb, use “will” for the result.","Pattern: if + present, will + verb."),
+Q("Connectors","I studied all night; ___, I still felt nervous before the test.",["therefore","because","however","moreover"],2,"“However” shows a difference. Studying should help, but he still felt nervous.","“Therefore” shows a result. “However” shows something unexpected."),
+Q("Connectors","I like coffee, ___ my sister prefers tea.",["because","while","so","unless"],1,"“While” can show that two things are different.","It can also mean “at the same time.”"),
+Q("Connectors","He missed the bus, ___ he was late for school.",["so","but","although","unless"],0,"“So” shows a result.","First he missed the bus, then he was late."),
+Q("Connectors","___ it was raining, they played football.",["Because","Although","So","Unless"],1,"“Although” shows something unexpected.","Rain usually stops football, but they played."),
+Q("Connectors","You will not pass ___ you study.",["unless","because","although","while"],0,"“Unless” means “if not.”","Same idea: if you do not study, you will not pass."),
+Q("Sentence correction","Which sentence is correct?",["She don’t like speaking in front of many peoples.","She doesn’t likes speak in front of many people.","She doesn’t like speaking in front of many people.","She not like speaking in front of many peoples."],2,"After “she,” use “doesn’t” and the simple verb. “People” already means more than one.","Do not add -s to “people” or to the verb after “doesn’t.”"),
+Q("Sentence correction","Which sentence is correct?",["He go to school every day.","He goes to school every day.","He going to school every day.","He gos to school every day."],1,"With “he,” add -s or -es to the verb.","I go, you go, he goes."),
+Q("Sentence correction","Which sentence is correct?",["I have two brother and a sister.","I have two brothers and sister.","I have two brothers and a sister.","I has two brothers and a sister."],2,"Use the plural “brothers” after “two.”","More than one = add -s."),
+Q("Sentence correction","Which sentence is correct?",["She is more taller than me.","She is taller than me.","She is tallest than me.","She is more tall than me."],1,"Short words like “tall” use -er, not “more.”","tall → taller."),
+Q("Sentence correction","Which sentence is correct?",["Did you saw the news yesterday?","Do you saw the news yesterday?","Did you see the news yesterday?","Did you seen the news yesterday?"],2,"After “did,” use the simple verb: “see.”","Pattern: did + simple verb."),
+Q("Paraphrasing","Best paraphrase of: “Despite being tired, he finished the report.”",["Because he was tired, he finished the report.","He finished the report, so he was tired.","He was tired because he finished the report.","Although he was tired, he finished the report."],3,"“Despite” and “although” both mean “even though.” “Although” is followed by a full sentence.","Despite + noun or -ing. Although + subject + verb."),
+Q("Paraphrasing","Best paraphrase of: “I haven’t seen him for a week.”",["I saw him a week from now.","I last saw him a week ago.","I see him every week.","I will see him this week."],1,"“Haven’t seen him for a week” means the last time was a week ago.","Both sentences give the same time."),
+Q("Expressions","It’s late and we’re tired. Let’s ___ it a day and finish tomorrow.",["make","take","call","do"],2,"“Call it a day” means to stop working for today.","It is a common phrase at work and at school."),
+Q("Expressions","Don’t worry about the test. It’s a piece of ___.",["cake","bread","rice","fruit"],0,"“A piece of cake” means very easy.","Use it for easy tasks.")
+];
+const LB=[
+{title:"Maya and her AI coach",text:"Maya wakes up at six every morning. Before breakfast, she checks her phone for the weather and her study plan. Last week, she started using an AI app to practice English. The app asks her questions and corrects her mistakes gently. At first, Maya felt shy because she made many errors. However, after seven days, she felt more confident. Now she talks to the app for ten minutes while she walks to the bus stop. She says small daily practice is more useful than studying for three hours once a week.",
+ qs:[Q("Main idea","What is the passage mainly about?",["A trip on the bus","How daily AI practice helps Maya’s English","Checking the weather","A shy English teacher"],1,"The whole story is about Maya getting better with small daily practice.","For main idea questions, ask: what is the story about from start to end?"),
+ Q("Detail","When does Maya practice with the app?",["Before she sleeps","At her English class","While she walks to the bus stop","During breakfast"],2,"The text says she talks to the app “while she walks to the bus stop.”","For detail questions, listen for key words like “bus stop.”")],
+ v:[["confident","sure of yourself"],["gently","in a soft, kind way"],["errors","mistakes"],["at first","in the beginning"],["daily practice","practice every day"],["however","but (shows a difference)"]]},
+{title:"AI tools for study",text:"Many students now use AI tools to help them study. For example, a student can ask a tool to explain a hard idea in simpler words. The tool can also give practice questions and check the answers. However, experts say students should not copy everything the tool writes. If they do, they may stop thinking for themselves. A better way is to try the task first, then use the tool to find mistakes. In this way, the student learns more and still saves time. Teachers also agree that AI should be a helper, not a replacement for effort.",
+ qs:[Q("Detail","What can an AI tool do for students?",["Take the exam for them","Explain hard ideas in simple words","Replace their teachers","Write all their homework"],1,"The text says a tool can explain hard ideas in simpler words and give practice questions.","Look for an example in the text. It starts with “For example.”"),
+ Q("Inference","What would the experts probably advise?",["Copy the answers to save time","Never use AI at all","Try the task yourself, then use AI to check","Ask AI before reading the task"],2,"Experts say it is better to try first, then use the tool to find mistakes.","An inference is an idea the text shows, but does not say directly.")],
+ v:[["tool","something that helps you do a job"],["experts","people who know a lot"],["copy","write exactly the same thing"],["replacement","something that takes the place of another thing"],["effort","hard work"],["helper","someone or something that helps"]]},
+{title:"Daniel’s presentation",text:"Daniel is preparing for an English presentation next Friday. He wrote his speech on Monday, but it was too long. On Tuesday, he cut it from ten minutes to six. Then he recorded himself and listened to the recording. He noticed that he spoke too fast when he was nervous. So he practiced with a slow breath before each part. On Thursday, he asked a friend to listen and give feedback. His friend said the ideas were clear, but Daniel should look up more often. Daniel plans to practice once more tonight and then get a good sleep.",
+ qs:[Q("Main idea","What is the passage mainly about?",["How Daniel prepares for a presentation","A friend who is angry","Why speeches are always long","A trip next Friday"],0,"Each sentence is a step in how Daniel gets ready.","The main idea covers the whole story, not one small part."),
+ Q("Inference","How does Daniel probably feel about Friday?",["Not interested","Prepared, but a little nervous","Angry at his friend","Sure he will cancel"],1,"He practiced a lot, but he speaks fast when nervous. So he feels ready, but a little nervous.","Put two facts together to find the answer.")],
+ v:[["feedback","advice about how well you did"],["recorded","saved your voice or video"],["nervous","a little afraid or worried"],["cut","make shorter"],["look up","lift your eyes to the people"],["breath","the air you take in"]]},
+{title:"A day without Wi-Fi",text:"Last Saturday, the Wi-Fi at Lena’s house stopped working. At first, she felt worried because she wanted to watch videos and talk to her friends. Then she decided to try something new. She read a paper book, cooked pasta with her mother, and walked to the park. In the evening, she felt calm and happy. Lena says she did not miss her phone as much as she expected. Now she turns off her Wi-Fi for two hours every Sunday to relax.",
+ qs:[Q("Main idea","What is the passage mainly about?",["Lena enjoys time away from the internet","Lena breaks her phone","Lena hates the park","Lena cooks for a restaurant"],0,"Lena had a good day without the internet and now does it again each week.","Look at the whole story, not just one activity."),
+ Q("Detail","What does Lena do now every Sunday?",["Reads for five hours","Turns off Wi-Fi for two hours","Calls her friends all day","Buys a new phone"],1,"The last sentence says she turns off Wi-Fi for two hours every Sunday.","Details are often in the last sentence.")],
+ v:[["stopped working","did not work anymore"],["decided","made a choice"],["calm","quiet and relaxed"],["expected","thought it would happen"],["relax","rest"],["worried","afraid something bad will happen"]]},
+{title:"How to remember new words",text:"Tom wants to remember more English words. His teacher gave him three simple tips. First, learn a few words each day instead of many words in one night. Second, use each new word in a sentence about your own life. Third, review the words after one day, one week, and one month. Tom tried these tips for a month. He now remembers about fifty new words and feels proud. He says the second tip helped him the most because the words felt real.",
+ qs:[Q("Main idea","What is the passage mainly about?",["Tips for remembering new words","How to make a long speech","Why teachers give tests","A trip with friends"],0,"The teacher gives Tom three tips, and Tom tries them.","The main idea covers the whole text."),
+ Q("Inference","How does Tom probably feel about his progress?",["Sad","Happy and proud","Bored","Confused"],1,"He remembers fifty new words and says he feels proud.","Feelings words like “proud” help you answer.")],
+ v:[["tip","a short piece of useful advice"],["review","look at again"],["instead of","in place of"],["proud","happy about what you did"],["real","true to your life"],["remember","keep in your mind"]]},
+{title:"A smart speaker in the kitchen",text:"Grace’s family bought a smart speaker for the kitchen. It can play music, set a timer, and tell the weather when you ask. At first, her grandmother did not want to use it because she thought it was strange. But one day, she asked it for a soup recipe, and it read the steps slowly. Now she talks to it every morning. Grace laughs because her grandmother says “please” and “thank you” to the speaker. The family agrees that it makes cooking easier.",
+ qs:[Q("Detail","Why did Grandma first not want to use the speaker?",["She thought it was strange","It was too expensive","It was broken","She had no kitchen"],0,"The text says she thought it was strange.","Find the word “because” in the text."),
+ Q("Inference","What does saying “please” to the speaker show about Grandma?",["She is angry","She is polite by habit","She is afraid","She does not like it"],1,"She is kind and polite, even to a machine.","Think about what her actions show.")],
+ v:[["smart speaker","a speaker you can talk to"],["timer","a clock that counts time"],["recipe","steps to cook food"],["strange","not normal"],["agrees","has the same idea"],["easier","not so hard"]]}
+];
+QB.forEach((q,n)=>q.id="q"+n);LB.forEach((l,n)=>l.id="l"+n);
+const TIP={"Phrasal verbs":"Learn phrasal verbs inside full sentences, not alone.","Tenses":"Look for time clues like “by the time” and “already.”","Connectors":"Ask: does the second idea add to the first, or go against it?","Sentence correction":"Check that the verb matches the subject, and use plural nouns when needed.","Paraphrasing":"Say the same idea with different words.","Expressions":"Learn expressions as a whole phrase.","Main idea":"Listen for the idea that comes up again and again.","Detail":"Listen for exact words like numbers, times, and places.","Inference":"Pick what the facts show, even if the text does not say it."};
+const $=s=>document.querySelector(s), app=$("#app");
+let S=[],i=0,score=0,xp=0,streak=0,best=0,st={q:[0,0],l:[0,0]},miss={};
+const shuf=a=>{a=[...a];for(let n=a.length;n>1;){const m=Math.floor(Math.random()*n--);[a[n],a[m]]=[a[m],a[n]]}return a};
+const mixQ=q=>{const x=shuf(q.o.map((_,n)=>n));return{...q,o:x.map(n=>q.o[n]),a:x.indexOf(q.a)}};
+let prev=[];try{prev=JSON.parse(localStorage.getItem("eqLast"))||[]}catch(e){}
+function newRound(){
+  i=0;score=xp=streak=best=0;st={q:[0,0],l:[0,0]};miss={};const used=[];
+  const qs=shuf(["Phrasal verbs","Tenses","Connectors","Sentence correction","Paraphrasing","Expressions"]).map(c=>{
+    const pool=QB.filter(q=>q.t===c),fresh=pool.filter(q=>!prev.includes(q.id)),q=shuf(fresh.length?fresh:pool)[0];used.push(q.id);return{k:"q",...mixQ(q)}});
+  const lf=LB.filter(l=>!prev.includes(l.id));
+  const ls=shuf(lf.length>=3?lf:LB).slice(0,3).map(l=>{used.push(l.id);return{k:"l",...l,qs:shuf(l.qs).map(mixQ)}});
+  S=[qs[0],qs[1],ls[0],qs[2],qs[3],ls[1],qs[4],qs[5],ls[2]];
+  prev=used;try{localStorage.setItem("eqLast",JSON.stringify(used))}catch(e){}
+  scrollTo(0,0);draw();
+}
+
+function hd(){$("#hd").innerHTML=`<div class="st"><span>Stage ${Math.min(i+1,S.length)}/${S.length}</span><span>Score ${score}</span><span>XP ${xp}</span><span>Streak 🔥 ${streak}</span></div><div class="pb"><i style="width:${i/S.length*100}%"></i></div>`}
+function rec(ok,tag,k){st[k][1]++;if(ok){st[k][0]++;score++;streak++;best=Math.max(best,streak);xp+=10+(streak>=3?5:0)}else{streak=0;miss[tag]=(miss[tag]||0)+1}hd()}
+const blk=(q,j)=>`<div class="qb" data-j="${j}"><span class="tag">${q.t}</span><p class="qq">${q.q}</p>${q.o.map((x,n)=>`<button class="op" data-n="${n}">${x}</button>`).join("")}<div class="fb"></div></div>`;
+function grade(q,j,sel,k){
+  const b=app.querySelector(`.qb[data-j="${j}"]`),ok=sel===q.a;rec(ok,q.t,k);
+  b.querySelectorAll(".op").forEach((e,n)=>{e.disabled=true;e.classList.remove("sel");if(n===q.a)e.classList.add("ok");else if(n===sel)e.classList.add("no")});
+  b.querySelector(".fb").innerHTML=`<p class="${ok?"g":"r"}">${ok?"✅ Correct!":"❌ Not quite. Correct answer: "+q.o[q.a]}</p><p>${q.e}</p><p class="id">💡 ${q.i}</p>`;
+}
+const nextBtn=()=>`<button class="btn" id="nx">${i===S.length-1?"See Final Summary":"Next Stage ➜"}</button>`;
+function go(){speechSynthesis&&speechSynthesis.cancel();i++;i>=S.length?fin():draw()}
+
+function draw(){
+  hd();const s=S[i];
+  if(s.k==="q"){
+    app.innerHTML=`<div class="card"><span class="tag">Quiz Stage</span>${blk(s,0)}</div>`;
+    app.querySelectorAll(".op").forEach(b=>b.onclick=()=>{grade(s,0,+b.dataset.n,"q");app.querySelector(".card").insertAdjacentHTML("beforeend",nextBtn());$("#nx").onclick=go});
+    return;
+  }
+  const sel=[];
+  app.innerHTML=`<div class="card"><span class="tag">Listening Stage</span><h2>${s.title}</h2>
+  <p class="id">Press Listen, or copy the text into a text-to-speech tool. Then answer the questions.</p>
+  <textarea id="tx" readonly>${s.text}</textarea>
+  <button class="btn alt" id="ls">🔊 Listen</button><button class="btn alt" id="sp">⏹ Stop</button><button class="btn alt" id="cp">📋 Copy text</button>
+  ${s.qs.map(blk).join("")}<button class="btn" id="ck" disabled>Check Answers</button><div id="vb"></div></div>`;
+  const hasTTS="speechSynthesis" in window;
+  $("#ls").onclick=()=>{if(!hasTTS){alert("Your browser has no voice. Please copy the text and use a text-to-speech tool.");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s.text);u.lang="en-US";u.rate=.9;speechSynthesis.speak(u)};
+  $("#sp").onclick=()=>hasTTS&&speechSynthesis.cancel();
+  $("#cp").onclick=()=>{const t=$("#tx");t.select();(navigator.clipboard?navigator.clipboard.writeText(s.text):Promise.reject()).catch(()=>document.execCommand("copy")).finally(()=>{$("#cp").textContent="✅ Copied"})};
+  app.querySelectorAll(".qb").forEach(b=>b.querySelectorAll(".op").forEach(o=>o.onclick=()=>{
+    if(o.disabled)return;b.querySelectorAll(".op").forEach(x=>x.classList.remove("sel"));o.classList.add("sel");sel[+b.dataset.j]=+o.dataset.n;
+    $("#ck").disabled=s.qs.some((_,j)=>sel[j]===undefined)}));
+  $("#ck").onclick=()=>{
+    $("#ck").remove();s.qs.forEach((q,j)=>grade(q,j,sel[j],"l"));
+    $("#vb").innerHTML=`<div class="qb"><b>Key vocabulary</b><div class="v">${s.v.map(v=>`<span><b>${v[0]}</b> = ${v[1]}</span>`).join("")}</div></div>`+nextBtn();
+    $("#nx").onclick=go;
+  };
+}
+
+function fin(){
+  hd();const n=S.reduce((a,s)=>a+(s.k==="l"?2:1),0);
+  const rank=score>=n-1?"🏆 Sky Captain":score>=n-4?"✈️ Co-Pilot":score>=n-7?"🧭 Cadet Pilot":"🛠️ Ground Crew";
+  const pq=st.q[1]?st.q[0]/st.q[1]:0,pl=st.l[1]?st.l[0]/st.l[1]:0;
+  const strong=pq===pl?"Quiz and Listening are the same":pq>pl?"Quiz":"Listening";
+  const top=Object.entries(miss).sort((a,b)=>b[1]-a[1])[0];
+  app.innerHTML=`<div class="card"><span class="tag">Final Summary</span><div class="big">${rank}</div>
+  <div class="row"><span>Final score</span><b>${score} / ${n}</b></div>
+  <div class="row"><span>Total XP</span><b>${xp}</b></div>
+  <div class="row"><span>Best streak</span><b>🔥 ${best}</b></div>
+  <div class="row"><span>Quiz</span><b>${st.q[0]} / ${st.q[1]}</b></div>
+  <div class="row"><span>Listening</span><b>${st.l[0]} / ${st.l[1]}</b></div>
+  <p><b>Strongest skill:</b> ${strong}</p>
+  <p><b>Top mistake to watch:</b> ${top?`${top[0]} (${top[1]} missed). ${TIP[top[0]]}`:"None. You made no mistakes!"}</p>
+  <p><b>Presentation tip:</b> Speak a little slower, pause between ideas, and use words like “however” and “for example” to help your audience follow you.</p>
+  <button class="btn" onclick="newRound()">Play Again</button></div>`;
+}
+newRound();
+</script></body></html>
